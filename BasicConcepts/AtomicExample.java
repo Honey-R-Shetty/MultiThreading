@@ -8,7 +8,7 @@ public class AtomicExample {
 
 		Runnable task = () -> {
 			for (int i = 0; i < 1000; i++) {
-				counter.incrementAndGet(); // atomic increment
+				counter.incrementAndGet();
 			}
 		};
 
@@ -17,9 +17,11 @@ public class AtomicExample {
 
 		t1.start();
 		t2.start();
+		
 		t1.join();
 		t2.join();
 
 		System.out.println("Final Counter: " + counter.get());
+		
 	}
 }
